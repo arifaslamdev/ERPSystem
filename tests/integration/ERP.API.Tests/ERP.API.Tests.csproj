@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Project references -->
+    <ProjectReference Include="..\..\..\src\ERP.API\ERP.API.csproj" />
+    <ProjectReference Include="..\..\..\src\ERP.Application\ERP.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\ERP.Domain\ERP.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\ERP.Infrastructure\ERP.Infrastructure.csproj" />
+    <!-- Module references for seed data -->
+    <ProjectReference Include="..\..\..\modules\Finance\Domain\Finance.Domain.csproj" />
+    <ProjectReference Include="..\..\..\modules\HR\Domain\HR.Domain.csproj" />
+    <ProjectReference Include="..\..\..\modules\Inventory\Domain\Inventory.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Testing frameworks -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <PackageReference Include="xunit" Version="2.7.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.8">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+
+    <!-- ASP.NET Core integration testing -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.3" />
+
+    <!-- Entity Framework InMemory for test doubles -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.3" />
+
+    <!-- Assertion & mocking libraries -->
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+
+    <!-- Coverlet for code coverage -->
+    <PackageReference Include="coverlet.collector" Version="6.0.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+
+    <!-- OpenTelemetry (matching API project) -->
+  </ItemGroup>
+
+</Project>

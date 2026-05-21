@@ -1,0 +1,84 @@
+# ============================================================================
+# .NET Docker Ignore File
+# Excludes unnecessary files from Docker build context to reduce image size
+# and speed up builds.
+# ============================================================================
+
+# Build outputs
+**/bin/
+**/obj/
+**/out/
+
+# NuGet packages and cache
+**/packages/
+**/.nuget/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.vsidx
+*.vssscc
+*.vspx
+
+# ReSharper / Rider
+.idea/
+*.DotSettings.user
+
+# Test results
+**/TestResults/
+**/test-results/
+*.trx
+*.coverage
+*.coveragexml
+
+# Publish profiles
+**/Properties/PublishProfiles/
+**/Properties/launchSettings.json
+
+# Docker files (avoid recursive copies)
+docker/
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
+.dockerignore
+
+# Database scripts (not needed in app image)
+database/
+
+# Documentation
+*.md
+docs/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# CI/CD
+.github/
+azure-pipelines.yml
+.gitlab-ci.yml
+Jenkinsfile
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Logs
+**/logs/
+*.log
+
+# Temporary files
+**/tmp/
+**/temp/

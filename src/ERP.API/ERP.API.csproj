@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ERP.API</RootNamespace>
+    <AssemblyName>ERP.API</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />
+    <PackageReference Include="Asp.Versioning.Mvc" Version="8.1.0" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.5.0" />
+    <PackageReference Include="AspNetCore.HealthChecks.Npgsql" Version="8.0" />
+    <PackageReference Include="AspNetCore.HealthChecks.UI" Version="8.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+
+    <!-- OpenTelemetry for distributed tracing -->
+    <PackageReference Include="OpenTelemetry.Exporter.Console" Version="1.10.0" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.15.3" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.10.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.10.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.10.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.10.0" />
+    <PackageReference Include="System.Text.Encodings.Web" Version="10.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ERP.Application\ERP.Application.csproj" />
+    <ProjectReference Include="..\ERP.Infrastructure\ERP.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\Finance\Application\Finance.Application.csproj" />
+
+    <ProjectReference Include="..\..\modules\Inventory\Application\Inventory.Application.csproj" />
+
+    <ProjectReference Include="..\..\modules\HR\Application\HR.Application.csproj" />
+    <!-- Include module API projects so their controllers are available to the main API app -->
+    <ProjectReference Include="..\..\modules\Finance\API\Finance.API.csproj" />
+    <ProjectReference Include="..\..\modules\Inventory\API\Inventory.API.csproj" />
+    <ProjectReference Include="..\..\modules\HR\API\HR.API.csproj" />
+  </ItemGroup>
+
+</Project>
